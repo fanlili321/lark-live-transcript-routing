@@ -6,7 +6,7 @@
 |---|---|---|
 | 来源群 | 226课程群 | `oc_ad278b7a15d31ab7a5ced19569769db8` |
 | 来源人 | 王磊 | `ou_db3bad6668c5f077ee4f449758c7c3b1` |
-| 知会人（动态，不是固定某人，见下方"知会对象"） | 当前执行本 skill 的人 | 用 `lark-cli whoami` + `contact +get-user --user-ids me` 现取 |
+| 知会人（动态，不是固定某人，见下方"知会对象"） | 当前执行本 skill 的人 | 用 `lark-cli whoami` 取 `onBehalfOf.openId`（须为 user 身份） |
 | 目标群（2026-08-08 起限定用途重新启用，见下方"复核通过后回填与群通知"） | 内容小分队 | `oc_d49775cef6a606b893cdec743875be02` |
 | 通知机器人（仍未使用，群消息目前走当前执行者的 user 身份发送，不是走这个 bot） | 直播物料小助手 | profile `live-poster-bot` / app `cli_a94b5144b1381cb3` |
 | 复核通过后固定艾特对象 | 范丽丽 | `ou_2bd618ee347cc81fe4f1832ef1f35c91` |
@@ -31,8 +31,8 @@ PPT共享文件夹 URL：`https://epndqwwg0a.feishu.cn/drive/folder/fldcn82dxPE6
 
 这个 skill 会被不止一个人使用。私聊知会的对象不再固定写死为某个人，而是**谁在用，就通知谁**：
 
-1. 先 `lark-cli whoami` 确认当前生效的登录身份。
-2. 再用 `lark-cli contact +get-user --user-ids me`（或等效的"查自己"方式）拿到这个身份对应的 open_id。
+1. 先 `lark-cli whoami` 确认当前生效的登录身份为 user，优先读取返回的 `onBehalfOf.openId`；当前 CLI 默认 JSON 输出，不传 `--json`。
+2. 若该字段缺失，按全局身份/通讯录技能解析当前用户，不复用历史 open_id。
 3. 用这个 open_id 作为本次私聊知会的目标，不要复用之前会话里记下的某个具体人的 open_id（比如不要因为历史记录里出现过"范丽丽"就默认还是发给她）。
 
 整理规则来源（知识库）：`https://epndqwwg0a.feishu.cn/wiki/BqGHwjDa2iciA8krDwVcRePVns4`（docx token `CpWPdz9ilob1jrxiKd2cfBuYntf`），完整规则固化在 `references/organize-rules.md`，本 skill 直接读该文件，不必每次都重新拉取知识库原文。
